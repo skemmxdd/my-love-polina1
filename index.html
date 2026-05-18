@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей любимой Полины</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<section class="love-question">
+    <h3>Ты любишь меня?</h3>
+    <div class="button-container">
+        <button class="btn yes-btn">Да</button>
+        <button class="btn no-btn">Нет</button>
+    </div>
+    <div id="love-response" style="display: none; text-align: center; margin-top: 2rem;">
+    <h4 class="response-text">Я так и знал! ❤️ Ты сделала мой день!</h4>
+</div>
+</section>
+
+<!-- Контейнер для сердечек -->
+<div id="hearts-container"></div>
+<script>
+// Функция для создания сердечек
+function createHearts() {
+    const container = document.getElementById('hearts-container');
+    
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        
+        // Случайное горизонтальное смещение
+        const xOffset = Math.random() * 200 - 100; // от -100 до +100
+        heart.style.setProperty('--x-offset', xOffset + 'px');
+        
+        // Случайная задержка появления
+        heart.style.animationDelay = (i * 0.1) + 's';
+        
+        container.appendChild(heart);
+    }
+}
+
+// Функция для перемещения кнопки «Нет»
+function moveNoButton() {
+    const button = document.querySelector('.no-btn');
+    
+    // Случайные координаты (оставляя отступ от краёв)
+    const maxX = window.innerWidth - 150;
+    const maxY = window.innerHeight - 100;
+    
+    const newX = Math.random() * maxX;
+    const newY = Math.random() * maxY;
+    
+    button.style.left = newX + 'px';
+    button.style.top = newY + 'px';
+    button.classList.add('running');
+}
+
+// Обработчики событий
+document.addEventListener('DOMContentLoaded', function() {
+    const yesButton = document.querySelector('.yes-btn');
+    const noButton = document.querySelector('.no-btn');
+    
+    yesButton.addEventListener('click', function() {
+    createHearts();
+    
+    // Показываем сообщение на странице
+    const responseDiv = document.getElementById('love-response');
+    responseDiv.style.display = 'block';
+    
+    // Плавное появление
+    setTimeout(() => {
+        responseDiv.style.opacity = '1';
+        responseDiv.style.transform = 'translateY(0)';
+    }, 100);
+});
+
+    
+    noButton.addEventListener('mouseenter', function() {
+        moveNoButton();
+    });
+});
+</script>
+
+<body>
+    <header>
+        <h1>Моя самая любимая Полина ❤️</h1>
+    </header>
+    
+    <section class="gallery">
+        <div class="photo-card">
+            <img src="photo1.jpg" alt="Ваше совместное фото">
+            <p>Самая красивая</p>
+        </div>
+        <div class="photo-card">
+            <img src="photo2.jpg" alt="Ещё одно фото">
+            <p>Самая очаровательная</p>
+        </div>
+        <div class="photo-card">
+            <img src="photo3.jpg" alt="Ещё одно фото">
+            <p>Ты делаешь мой мир ярче одним своим присутствием</p>
+        </div>
+    </section>
+
+<section class="confessions">
+    <h2>Почему я тебя люблю:</h2>
+    <ul>
+        <li class="love-item">
+            <span class="emoji">😊</span>
+            <span class="text">За твою улыбку</span>
+        </li>
+        <li class="love-item">
+            <span class="emoji">🙏</span>
+            <span class="text">За то, что ты всегда веришь в меня</span>
+        </li>
+        <li class="love-item">
+            <span class="emoji">🤗</span>
+            <span class="text">За твои объятия, в них я чувствую себя дома</span>
+        </li>
+        <li class="love-item">
+            <span class="emoji">🎶</span>
+            <span class="text">За твой смех</span>
+        </li>
+        <li class="love-item">
+            <span class="emoji">💖</span>
+            <span class="text">Просто за то, что ты есть</span>
+        </li>
+    </ul>
+</section>
